@@ -4,13 +4,14 @@
 
 ## About This Project
 
-Apex Atelier is a client-side interactive 3D automotive detailing and surface protection studio website. Instead of a static service-card page, visitors explore a real-time WebGL sports car inside a lit studio bay to inspect detailing treatments directly on the vehicle's geometry.
+Apex Atelier is a solo-built, client-side interactive 3D automotive detailing studio website where visitors inspect detailing services directly on a real-time WebGL Ferrari 458 Italia (`ferrari.glb`) instead of reading a static service grid. I built the entire frontend architecture, procedural HDRI studio lighting, spherical camera choreography, 3D-to-screen hotspot projection system, live PBR cast-wrap material switcher, interactive Before & After comparison slider, and sanitized booking inquiry flow.
 
-### What Was Built (and What Is Simulated)
-- **Real-Time 3D Studio & Vehicle Inspection**: Renders a Draco-compressed Ferrari 458 Italia (`ferrari.glb`) with procedural HDRI studio strip lighting, pre-baked contact AO shadow, slow idle camera orbit, and 7 3D-anchored service hotspots with far-side surface-normal occlusion.
-- **Spherical Camera Choreography & Cast Wrap Preview**: Clicking any hotspot flies the camera along a spherical arc to that component without clipping through the body. Clicking anywhere on the 3D scene (or pressing `Escape` / Close) pulls the camera back smoothly. Selecting **06 · Cast Wrap** lets visitors preview 5 physical PBR paint/vinyl finishes live on the car body (`Body_Color` material).
-- **Interactive Editorial Sections**: Includes a crawlable service ledger, four-stage process breakdown, interactive Before & After optical comparison slider (using aligned studio photography + procedural surface-defect overlays), a draggable `CardSwap` gallery stack, studio standards, Privacy Policy (`#privacy`), Terms & Conditions (`#terms`), and a WebGL fallback view (`ExperienceFallback.tsx`).
-- **Booking Inquiry Form (Client-Side Only)**: There is no backend server or database connected (`bookingEndpointConfigured: false`). The form sanitizes inputs against XSS, enforces a 15-second submission cooldown, validates required fields, and formats a ready-to-send inquiry dossier for the visitor's own Email or WhatsApp client.
+The hardest problem solved was eliminating mobile scroll lag, hover-zoom oscillation, and React 19 portal unmount crashes: I replaced `@react-three/drei`'s `<Html>` portals with direct `Vector3.project(camera)` DOM updates in `useFrame`, switched GSAP camera transitions to spherical coordinates so the camera never clips through the car, overrode `OrbitControls` `touch-action` to `pan-y`, and paused the WebGL `frameloop` during active page scrolling.
+
+### What Is Missing / Next Improvements
+- **No Backend / Database**: `bookingEndpointConfigured` is `false`; the booking form validates, sanitizes, and prepares a formatted Email/WhatsApp dossier locally rather than persisting appointments to a server.
+- **Simulated Before/After Defects**: The comparison slider uses aligned studio photography with procedural defect overlays (wash swirls, water spots, brake dust) rather than real client before/after photo pairs.
+- **Next**: Connect a real booking API with live bay availability, add a licensed 3D superbike `.glb` mode, and split the Three.js bundle into smaller lazy-loaded chunks.
 
 ## AI Use Declaration
 
