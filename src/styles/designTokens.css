@@ -1,0 +1,42 @@
+:root {
+  /* Core Surfaces */
+  --bg-primary: #08090b;
+  --bg-secondary: #101216;
+  --bg-elevated: #17191d;
+  --bg-overlay: rgba(10, 12, 16, 0.86);
+
+  /* Typography Colors */
+  --text-primary: #f4f4f2;
+  --text-secondary: #92979f;
+  --text-muted: #5a5f68;
+
+  /* Borders & Hairlines */
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-faint: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.24);
+
+  /* Single Refined Motorsport / Luxury Accent: Champagne Gold */
+  --accent: #c9a96e;
+  --accent-bright: #dfc38e;
+  --accent-dim: rgba(201, 169, 110, 0.16);
+  --accent-border: rgba(201, 169, 110, 0.42);
+
+  /* Semantic Status */
+  --status-success: #5fa87c;
+  --status-error: #d46a6a;
+
+  /* Font Families */
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Emil Kowalski Design Engineering Curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Layout Rhythm */
+  --container-max: 1380px;
+  --gutter-x: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-height: 72px;
+}

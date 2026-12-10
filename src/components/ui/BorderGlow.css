@@ -1,0 +1,104 @@
+@layer components {
+  .border-glow-card {
+    --edge-proximity: 0;
+    --cursor-angle: 45deg;
+    --edge-sensitivity: 20;
+    --color-sensitivity: calc(var(--edge-sensitivity) + 20);
+    --border-radius: 2px;
+    --glow-padding: 14px;
+    --cone-spread: 25;
+
+    position: relative;
+    border-radius: var(--border-radius);
+    isolation: isolate;
+    display: inline-grid;
+    border: 1px solid rgb(255 255 255 / 14%);
+    background: var(--card-bg, #0c0e13);
+    overflow: visible;
+  }
+}
+
+.border-glow-card--light {
+  border-color: rgb(24 24 27 / 12%);
+}
+
+.border-glow-card::before,
+.border-glow-card > .edge-light {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 0.2s ease-out;
+  z-index: -1;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.border-glow-card:not(:hover):not(.sweep-active)::before,
+.border-glow-card:not(:hover):not(.sweep-active) > .edge-light {
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+
+/* Directional champagne-gold & titanium border gradient */
+.border-glow-card::before {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--card-bg, #0c0e13) 0 100%) padding-box,
+    linear-gradient(rgb(255 255 255 / 0%) 0% 100%) border-box,
+    var(--gradient-one, radial-gradient(at 80% 55%, #c9a96e 0px, transparent 50%)) border-box,
+    var(--gradient-two, radial-gradient(at 69% 34%, #dfc38e 0px, transparent 50%)) border-box,
+    var(--gradient-three, radial-gradient(at 8% 6%, #8e96a3 0px, transparent 50%)) border-box,
+    var(--gradient-base, linear-gradient(#c9a96e 0 100%)) border-box;
+
+  opacity: calc((var(--edge-proximity) - var(--color-sensitivity)) / (100 - var(--color-sensitivity)));
+
+  mask-image:
+    conic-gradient(
+      from var(--cursor-angle) at center,
+      black calc(var(--cone-spread) * 1%),
+      transparent calc((var(--cone-spread) + 15) * 1%),
+      transparent calc((100 - var(--cone-spread) - 15) * 1%),
+      black calc((100 - var(--cone-spread)) * 1%)
+    );
+}
+
+/* Lightweight GPU-friendly outer edge light */
+.border-glow-card > .edge-light {
+  inset: calc(var(--glow-padding) * -1);
+  pointer-events: none;
+  z-index: 1;
+
+  mask-image:
+    conic-gradient(
+      from var(--cursor-angle) at center, black 2.5%, transparent 10%, transparent 90%, black 97.5%
+    );
+
+  opacity: calc((var(--edge-proximity) - var(--edge-sensitivity)) / (100 - var(--edge-sensitivity)));
+}
+
+.border-glow-card > .edge-light::before {
+  content: "";
+  position: absolute;
+  inset: var(--glow-padding);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--glow-color, hsl(39deg 46% 61% / 90%)),
+    0 0 10px 0 var(--glow-color-40, hsl(39deg 46% 61% / 38%)),
+    0 0 22px 1px var(--glow-color-20, hsl(39deg 46% 61% / 18%));
+}
+
+@media (hover: none) {
+  .border-glow-card::before,
+  .border-glow-card > .edge-light {
+    display: none;
+  }
+}
+
+.border-glow-inner {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
