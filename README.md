@@ -1,4 +1,6 @@
-# APEX ATELIER — Immersive 3D Automotive Detailing Studio
+# APEX ATELIER | Immersive 3D Automotive Detailing Studio
+
+**Live Demo:** https://apex-atelier-sepia.vercel.app/
 
 A luxury automotive detailing and surface protection website built around a real-time interactive 3D studio experience.
 
